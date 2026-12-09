@@ -5,7 +5,8 @@ on:
 
 permissions:
   contents: read
-
+env:
+  PUB_HOSTED_URL: https://pub.flutter-io.cn
 jobs:
   windows:
     name: Windows x64 portable
