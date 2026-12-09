@@ -23,7 +23,10 @@ jobs:
           flutter-version: 3.38.10
           channel: stable
           cache: true
-
+          
+      - name: Enable git long paths
+        run: git config --global core.longpaths true
+        
       - name: Install dependencies
         run: flutter pub get
 
