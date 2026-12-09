@@ -64,7 +64,7 @@ class PortablePathProvider extends PathProviderPlatform {
 }
 
 /// Keeps `shared_preferences.json` next to the executable instead of %APPDATA%.
-class PortablePreferences extends SharedPreferencesAsyncPlatform {
+  base  class PortablePreferences extends SharedPreferencesAsyncPlatform {
   PortablePreferences(this._file);
 
   final File _file;
