@@ -1,0 +1,39 @@
+name: Portable Windows Build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    name: Windows x64 portable
+    runs-on: windows-2022
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.38.10
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build Windows release
+        run: flutter build windows --release --target lib/main.dart
+
+      - name: Package ZIP
+        run: Compress-Archive -Path build\windows\x64\runner\Release\* -DestinationPath shiori-reader-portable.zip -Force
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shiori-reader-portable-windows-x64
+          path: shiori-reader-portable.zip
+          retention-days: 30
